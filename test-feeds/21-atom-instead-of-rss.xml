@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Test Podcast</title>
+  <id>urn:uuid:60a76c80-d399-11d9-b93C-0003939e0af6</id>
+  <updated>2026-12-07T09:00:00Z</updated>
+  <entry>
+    <title>Episode 1</title>
+    <id>urn:uuid:1225c695-cfb8-4ebb-aaaa-80da344efa6a</id>
+    <updated>2026-12-07T09:00:00Z</updated>
+    <link rel="enclosure" href="https://cdn.example.com/ep1.mp3" type="audio/mpeg" length="40213456"/>
+  </entry>
+</feed>

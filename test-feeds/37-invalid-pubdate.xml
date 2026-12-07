@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Test Podcast</title>
+    <link>https://example.com/podcast</link>
+    <description>A podcast for testing.</description>
+    <language>en-us</language>
+    <itunes:author>QA Team</itunes:author>
+    <itunes:image href="https://example.com/cover.jpg"/>
+    <itunes:category text="Technology"/>
+    <itunes:explicit>false</itunes:explicit>
+    
+    <item>
+      <title>Episode 1</title>
+      <description>Episode 1 description.</description>
+      <enclosure url="https://cdn.example.com/ep1.mp3" length="40213456" type="audio/mpeg"/>
+      <guid isPermaLink="false">ep-1</guid>
+      <pubDate>2026-12-07T09:00:00Z</pubDate>
+      <itunes:duration>00:42:10</itunes:duration>
+      
+    </item>
+    <item>
+      <title>Episode 2</title>
+      <description>Episode 2 description.</description>
+      <enclosure url="https://cdn.example.com/ep2.mp3" length="40213456" type="audio/mpeg"/>
+      <guid isPermaLink="false">ep-2</guid>
+      <pubDate>yesterday</pubDate>
+      <itunes:duration>00:42:10</itunes:duration>
+      
+    </item>
+    <item>
+      <title>Episode 3</title>
+      <description>Episode 3 description.</description>
+      <enclosure url="https://cdn.example.com/ep3.mp3" length="40213456" type="audio/mpeg"/>
+      <guid isPermaLink="false">ep-3</guid>
+      <pubDate>Tue, 31 Feb 2026 10:00:00 GMT</pubDate>
+      <itunes:duration>00:42:10</itunes:duration>
+      
+    </item>
+    <item>
+      <title>Episode 4</title>
+      <description>Episode 4 description.</description>
+      <enclosure url="https://cdn.example.com/ep4.mp3" length="40213456" type="audio/mpeg"/>
+      <guid isPermaLink="false">ep-4</guid>
+      <pubDate>Friday, 07 Dec 2026 09:00:00 +0200</pubDate>
+      <itunes:duration>00:42:10</itunes:duration>
+      
+    </item>
+  </channel>
+</rss>

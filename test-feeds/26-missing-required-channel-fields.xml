@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <language>en-us</language>
+    <itunes:image href="https://example.com/cover.jpg"/>
+    
+    <item>
+      <title>Episode 1</title>
+      <description>Episode 1 description.</description>
+      <enclosure url="https://cdn.example.com/ep1.mp3" length="40213456" type="audio/mpeg"/>
+      <guid isPermaLink="false">ep-1</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0200</pubDate>
+      <itunes:duration>00:42:10</itunes:duration>
+      
+    </item>
+  </channel>
+</rss>

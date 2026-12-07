@@ -1,0 +1,290 @@
+[
+  {
+    "file": "01-unclosed-tag.xml",
+    "category": "XML",
+    "problem": "The <title> tag in the first item is never closed.",
+    "expected": "Parse error (XML not well-formed)"
+  },
+  {
+    "file": "02-mismatched-tags.xml",
+    "category": "XML",
+    "problem": "<description> is opened but closed with </summary>.",
+    "expected": "Parse error (mismatched tag)"
+  },
+  {
+    "file": "03-unescaped-ampersand.xml",
+    "category": "XML",
+    "problem": "Unescaped & in the channel title (\"Tech & Talk\").",
+    "expected": "Parse error (invalid entity / not well-formed)"
+  },
+  {
+    "file": "04-unescaped-less-than.xml",
+    "category": "XML",
+    "problem": "Unescaped < in the channel description (\"a < b\").",
+    "expected": "Parse error"
+  },
+  {
+    "file": "05-unclosed-cdata.xml",
+    "category": "XML",
+    "problem": "CDATA section in content:encoded with no closing ]]>.",
+    "expected": "Parse error (unterminated CDATA)"
+  },
+  {
+    "file": "06-truncated.xml",
+    "category": "XML",
+    "problem": "File cut off halfway (interrupted download); item/channel/rss are never closed.",
+    "expected": "Parse error (unexpected EOF)"
+  },
+  {
+    "file": "07-empty-file.xml",
+    "category": "XML",
+    "problem": "Completely empty file (0 bytes).",
+    "expected": "Parse error / 'empty feed' handled gracefully"
+  },
+  {
+    "file": "08-whitespace-only.xml",
+    "category": "XML",
+    "problem": "Only spaces and newlines, no XML content.",
+    "expected": "Parse error (no root element)"
+  },
+  {
+    "file": "09-text-before-declaration.xml",
+    "category": "XML",
+    "problem": "Text before the <?xml ...?> declaration (e.g. a PHP warning in the output).",
+    "expected": "Parse error (XML declaration not at start)"
+  },
+  {
+    "file": "10-two-root-elements.xml",
+    "category": "XML",
+    "problem": "Two <rss> root elements (feed concatenated twice).",
+    "expected": "Parse error (junk after document element)"
+  },
+  {
+    "file": "11-duplicate-attribute.xml",
+    "category": "XML",
+    "problem": "The url attribute appears twice on the same <enclosure>.",
+    "expected": "Parse error (duplicate attribute)"
+  },
+  {
+    "file": "12-undefined-entity.xml",
+    "category": "XML",
+    "problem": "HTML entities not defined in XML: &nbsp; and &copy;.",
+    "expected": "Parse error (undefined entity)"
+  },
+  {
+    "file": "13-undeclared-namespace.xml",
+    "category": "XML / Namespace",
+    "problem": "itunes:* tags are used but xmlns:itunes is missing on <rss>.",
+    "expected": "Parse error (unbound prefix) in namespace-aware parsers"
+  },
+  {
+    "file": "14-control-characters.xml",
+    "category": "XML / Encoding",
+    "problem": "Control characters invalid in XML 1.0 (\\x00, \\x0B, \\x1F) in an episode description.",
+    "expected": "Parse error (invalid character)"
+  },
+  {
+    "file": "15-encoding-mismatch-latin1.xml",
+    "category": "Encoding",
+    "problem": "Declared as UTF-8, but the bytes are Windows-1252/Latin-1 (é, ü, ï as single bytes).",
+    "expected": "Parse error (invalid UTF-8) or garbled characters"
+  },
+  {
+    "file": "16-invalid-utf8-bytes.xml",
+    "category": "Encoding",
+    "problem": "Invalid UTF-8 sequences (0xC3 0x28, 0xFF) in an episode title.",
+    "expected": "Parse error (invalid byte sequence)"
+  },
+  {
+    "file": "17-utf16-declared-utf8.xml",
+    "category": "Encoding",
+    "problem": "File saved as UTF-16 (with BOM) but the declaration says encoding=\"UTF-8\".",
+    "expected": "Parse error or encoding conflict"
+  },
+  {
+    "file": "18-double-bom.xml",
+    "category": "Encoding",
+    "problem": "UTF-8 BOM duplicated at the start of the file (EF BB BF EF BB BF).",
+    "expected": "Parse error (content before XML declaration)"
+  },
+  {
+    "file": "19-html-instead-of-rss.xml",
+    "category": "Format",
+    "problem": "The server returns an HTML page (e.g. 404 / login page) instead of RSS.",
+    "expected": "Rejected: 'not an RSS feed'"
+  },
+  {
+    "file": "20-json-instead-of-rss.xml",
+    "category": "Format",
+    "problem": "JSON response (API error) instead of XML.",
+    "expected": "Parse error / rejected as not RSS"
+  },
+  {
+    "file": "21-atom-instead-of-rss.xml",
+    "category": "Format",
+    "problem": "Valid Atom feed (<feed>), not RSS 2.0. Tests whether it is rejected or explicitly supported.",
+    "expected": "Rejected or handled as Atom (product decision)"
+  },
+  {
+    "file": "22-wrong-root-element.xml",
+    "category": "RSS structure",
+    "problem": "Root element is <rdf> instead of <rss>, with a valid <channel> inside.",
+    "expected": "Rejected: missing <rss> root"
+  },
+  {
+    "file": "23-unsupported-rss-version.xml",
+    "category": "RSS structure",
+    "problem": "<rss version=\"3.0\">, a version that does not exist.",
+    "expected": "Warning or rejected (unsupported version)"
+  },
+  {
+    "file": "24-missing-channel.xml",
+    "category": "RSS structure",
+    "problem": "No <channel>; the <item> elements sit directly under <rss>.",
+    "expected": "Rejected: missing channel"
+  },
+  {
+    "file": "25-multiple-channels.xml",
+    "category": "RSS structure",
+    "problem": "Two <channel> elements in the same <rss>.",
+    "expected": "Rejected or only the first channel used (product decision)"
+  },
+  {
+    "file": "26-missing-required-channel-fields.xml",
+    "category": "RSS structure",
+    "problem": "<channel> without <title>, <link> and <description> (required in RSS 2.0).",
+    "expected": "Validation error: missing required channel fields"
+  },
+  {
+    "file": "27-empty-channel-title.xml",
+    "category": "RSS structure",
+    "problem": "Channel title contains only whitespace (<title>   </title>).",
+    "expected": "Validation error: empty title"
+  },
+  {
+    "file": "28-no-items.xml",
+    "category": "RSS structure",
+    "problem": "Valid channel with no <item> at all (podcast with no episodes).",
+    "expected": "Handled gracefully: 0 episodes (no crash)"
+  },
+  {
+    "file": "29-item-without-title-and-description.xml",
+    "category": "RSS structure",
+    "problem": "Item with neither <title> nor <description> (RSS requires at least one).",
+    "expected": "Validation error or item skipped"
+  },
+  {
+    "file": "30-item-outside-channel.xml",
+    "category": "RSS structure",
+    "problem": "An <item> placed after </channel>, directly under <rss>.",
+    "expected": "Item ignored or validation error"
+  },
+  {
+    "file": "31-item-missing-enclosure.xml",
+    "category": "Podcast / Enclosure",
+    "problem": "Episode 2 has no <enclosure> (no audio file).",
+    "expected": "Item skipped / warning 'episode without media'"
+  },
+  {
+    "file": "32-enclosure-missing-attributes.xml",
+    "category": "Podcast / Enclosure",
+    "problem": "Ep1: <enclosure> without url. Ep2: without length and type.",
+    "expected": "Validation error per item"
+  },
+  {
+    "file": "33-enclosure-invalid-url.xml",
+    "category": "Podcast / Enclosure",
+    "problem": "Invalid URLs: relative (/media/ep1.mp3), containing spaces, ftp:// scheme, javascript:.",
+    "expected": "Validation error: invalid/unsupported URL"
+  },
+  {
+    "file": "34-enclosure-bad-length.xml",
+    "category": "Podcast / Enclosure",
+    "problem": "Invalid length: negative (-500), text (\"big\"), decimal (12.5), empty.",
+    "expected": "Validation error or fallback to 0"
+  },
+  {
+    "file": "35-enclosure-wrong-mime.xml",
+    "category": "Podcast / Enclosure",
+    "problem": "Wrong/unknown type: text/html, audio/mp3 (non-standard), \"mp3\", image/jpeg.",
+    "expected": "Warning / reject unsupported media type"
+  },
+  {
+    "file": "36-multiple-enclosures.xml",
+    "category": "Podcast / Enclosure",
+    "problem": "One item with 2 <enclosure> elements (RSS allows at most one).",
+    "expected": "Use the first + warning, or validation error"
+  },
+  {
+    "file": "37-invalid-pubdate.xml",
+    "category": "Podcast / Date",
+    "problem": "pubDate in invalid formats: ISO 8601, \"yesterday\", 31 Feb, wrong day-of-week format.",
+    "expected": "Validation error or fallback; no crash when sorting"
+  },
+  {
+    "file": "38-future-pubdate.xml",
+    "category": "Podcast / Date",
+    "problem": "pubDate far in the future (2099) and very old (1900).",
+    "expected": "Warning / episode hidden until date (product decision)"
+  },
+  {
+    "file": "39-invalid-itunes-duration.xml",
+    "category": "Podcast / iTunes",
+    "problem": "Invalid itunes:duration: \"abc\", \"-120\", \"1:75:99\", \"\", \"45 min\".",
+    "expected": "Null duration / warning, no crash"
+  },
+  {
+    "file": "40-invalid-itunes-explicit.xml",
+    "category": "Podcast / iTunes",
+    "problem": "itunes:explicit with an invalid value (\"maybe\"); valid values are true/false (or legacy yes/no/clean).",
+    "expected": "Validation error or default to false"
+  },
+  {
+    "file": "41-itunes-image-invalid.xml",
+    "category": "Podcast / iTunes",
+    "problem": "Channel itunes:image without href; an episode itunes:image with a non-image URL (.txt).",
+    "expected": "Warning: missing/invalid artwork"
+  },
+  {
+    "file": "42-itunes-category-invalid.xml",
+    "category": "Podcast / iTunes",
+    "problem": "Non-existent itunes:category (\"Cooking Robots\") and a category without the text attribute.",
+    "expected": "Warning / category ignored"
+  },
+  {
+    "file": "43-duplicate-guids.xml",
+    "category": "Podcast / GUID",
+    "problem": "Three different episodes with the same <guid> (ep-1).",
+    "expected": "Dedup / warning; make sure episodes are not overwritten"
+  },
+  {
+    "file": "44-missing-guid.xml",
+    "category": "Podcast / GUID",
+    "problem": "No episode has a <guid>.",
+    "expected": "Fallback (e.g. enclosure URL as ID) or warning (product decision)"
+  },
+  {
+    "file": "45-invalid-language.xml",
+    "category": "Podcast / Metadata",
+    "problem": "Invalid <language>: \"english\" instead of an ISO code (en / en-us).",
+    "expected": "Warning / fallback"
+  },
+  {
+    "file": "46-html-in-title.xml",
+    "category": "Podcast / Metadata",
+    "problem": "Title with escaped HTML (&lt;b&gt;, &lt;script&gt;): valid XML, but dangerous when rendered.",
+    "expected": "Text sanitized / shown as text, not executed"
+  },
+  {
+    "file": "47-entity-expansion.xml",
+    "category": "Security / DTD",
+    "problem": "DOCTYPE with nested entities (exponential expansion, reduced to ~10^4 characters). Checks that DTD/entity expansion is disabled or limited.",
+    "expected": "Rejected (DTD not allowed) or expansion blocked"
+  },
+  {
+    "file": "48-external-entity.xml",
+    "category": "Security / DTD",
+    "problem": "DOCTYPE with an external (SYSTEM) entity pointing to a non-existent URL. The parser must not resolve it (XXE).",
+    "expected": "Rejected or entity not resolved; no network request"
+  }
+]
