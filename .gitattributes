@@ -1,1 +1,2 @@
 test-feeds/*.xml -text
+paged-feeds/*.xml -text

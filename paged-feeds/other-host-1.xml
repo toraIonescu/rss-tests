@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0">
+  <channel>
+    <title>Paged Podcast other-host</title>
+    <link>https://example.com/podcast</link>
+    <description>A paged podcast for testing.</description>
+    <language>en-us</language>
+    <itunes:author>QA Team</itunes:author>
+    <itunes:image href="https://example.com/cover.jpg"/>
+    <itunes:category text="Technology"/>
+    <itunes:explicit>false</itunes:explicit>
+    <atom:link rel="next" type="application/rss+xml" href="https://example.com/page-2.xml"/>
+    <item>
+      <title>Episode 4</title>
+      <description>Episode 4 description.</description>
+      <enclosure url="https://cdn.example.com/other-host/ep4.mp3" length="40213456" type="audio/mpeg"/>
+      <guid isPermaLink="false">other-host-ep-4</guid>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:42:10</itunes:duration>
+    </item>
+    <item>
+      <title>Episode 3</title>
+      <description>Episode 3 description.</description>
+      <enclosure url="https://cdn.example.com/other-host/ep3.mp3" length="40213456" type="audio/mpeg"/>
+      <guid isPermaLink="false">other-host-ep-3</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0000</pubDate>
+      <itunes:duration>00:42:10</itunes:duration>
+    </item>
+  </channel>
+</rss>
